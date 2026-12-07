@@ -2405,6 +2405,7 @@ namespace OpenSim.Region.ClientStack.Linden
                 httpResponse.StatusCode = (int)HttpStatusCode.NotModified;
                 return;
             }
+
             byte[] data = sop.Inventory.CapsRequestInventoryFile(sp);
             if(data is null || data.Length < 10)
             {
