@@ -122,7 +122,7 @@ namespace OpenSim.Region.ScriptEngine.Shared.Api
 
         protected bool m_waitingForScriptAnswer = false;
         protected bool m_automaticLinkPermission = false;
-        protected int m_notecardLineReadCharsMax = 255;
+        protected int m_notecardLineReadCharsMax = 1024;
         protected int m_scriptConsoleChannel = 0;
         protected bool m_scriptConsoleChannelEnabled = false;
         protected bool m_debuggerSafe = false;
@@ -15731,7 +15731,7 @@ namespace OpenSim.Region.ScriptEngine.Shared.Api
 
             if (NotecardCache.IsCached(assetID))
             {
-                return NotecardCache.GetllLine(assetID, line, 1024);
+                return NotecardCache.GetllLine(assetID, line, m_notecardLineReadCharsMax);
             }
             else
             {
