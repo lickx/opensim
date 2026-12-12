@@ -383,6 +383,7 @@ namespace OpenSim.Region.PhysicsModule.ubOde
 
             m_frameWorkScene.PhysicsEnabled = true;
         }
+
         /// <summary>
         /// Initiailizes the scene
         /// Sets many properties that ODE requires to be stable
@@ -500,10 +501,10 @@ namespace OpenSim.Region.PhysicsModule.ubOde
                         //wave height in metres, crest to trough (0 = flat water).
                         m_DreamStorm_WaveHeight = physicsconfig.GetFloat("DreamStorm_WaveHeight", m_DreamStorm_WaveHeight);
                         //Style: 0 to 1, from long gentle swell to short steep chop.
-                        m_DreamStorm_WaveStyle =  physicsconfig.GetFloat("DreamStorm_WaveStyle", m_DreamStorm_WaveStyle);
+            	        m_DreamStorm_WaveStyle =  physicsconfig.GetFloat("DreamStorm_WaveStyle", m_DreamStorm_WaveStyle);
                         m_DreamStorm_WaveStyle = Utils.Clamp(m_DreamStorm_WaveStyle, 0f, 1.0f);
                         //Direction: the direction the waves travel, in compass degrees (0 = north, 90 = east).
-                        m_DreamStorm_WaveDirection = physicsconfig.GetFloat("DreamStorm_WaveDirection" , m_DreamStorm_WaveDirection);
+	                    m_DreamStorm_WaveDirection = physicsconfig.GetFloat("DreamStorm_WaveDirection", m_DreamStorm_WaveDirection);
 
                         m_waves = new(m_DreamStorm_WaveHeight, m_DreamStorm_WaveStyle, m_DreamStorm_WaveDirection, gravityz);
                         if(m_waves == null)
