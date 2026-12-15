@@ -1133,5 +1133,11 @@ namespace OpenSim.Region.ScriptEngine.Shared.ScriptBase
         public const int PAYMENT_INFO_ON_FILE = 1;
         public const int PAYMENT_INFO_USED = 2;
 
+        // for llGetAttachedListFiltered
+        public const int FILTER_INCLUDE = 1;
+        public const int FILTER_FLAGS = 2;
+        public const int FILTER_FLAG_HUDS = 0x1;
+        public const int ATTACH_ANY_HUD = -1;
+
     }
 }
