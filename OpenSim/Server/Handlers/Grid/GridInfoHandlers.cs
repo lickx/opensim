@@ -89,12 +89,11 @@ namespace OpenSim.Server.Handlers.Grid
             if (stats_available)
             {
                 stats_available = false;
-                string gridService = gridCfg.GetString("GridService", string.Empty);
-                if (!string.IsNullOrWhiteSpace(gridService))
+                string gridService = m_Config.Configs["GridService"]?.GetString("LocalServiceModule", string.Empty);
+                if(!string.IsNullOrEmpty(gridService))
                 {
-                    object[] args = new object[] { configSource };
-                    m_GridService = ServerUtils.LoadPlugin<IGridService>(gridService, args);
-                    if (m_GridService != null)
+                    m_GridService = ServerUtils.LoadPlugin<IGridService>(gridService, [m_Config]);
+                    if(m_GridService != null)
                     {
                         IConfig dbConfig = configSource.Configs["DatabaseService"];
                         if (dbConfig is not null)

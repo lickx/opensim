@@ -6980,6 +6980,11 @@ namespace OpenSim.Region.ScriptEngine.Shared.Api
                  {
                      flags |= ScriptBaseClass.AGENT_MALE;
                  }
+
+                 if (((agent.UserFlags & Constants.UserFlagAutomated) != 0) || agent.IsNPC)
+                 {
+                     flags |= ScriptBaseClass.AGENT_AUTOMATED;
+                 }
              }
              catch
              {
@@ -7601,7 +7606,7 @@ namespace OpenSim.Region.ScriptEngine.Shared.Api
                         }
                         case ScriptBaseClass.FILTER_FLAGS:
                         {
-                            if (optionValue == ScriptBaseClass.FILTER_FLAG_HUDS)
+                            if ((optionValue & ScriptBaseClass.FILTER_FLAG_HUDS) != 0)
                                 denyHUDs = false;
                             break;
                         }
